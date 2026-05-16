@@ -16,7 +16,7 @@ public class Main {
 
         @Override
         public int run(String... args) {
-            System.err.println("Conexion a base de datos exitosa");
+            System.out.println("Conexion a base de datos exitosa");
             return 0;
         }
         
