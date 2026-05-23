@@ -43,6 +43,9 @@ public class Main {
             this.estudianteService.guardarEstudiante(estudiante);
             System.out.println("Estudiante ID asignado: " + estudiante.getId());
 
+            //estudianteService.seleccionarTodos(); 
+            estudianteService.consultarPorNombre("Joseph");
+            estudianteService.consultarPorCedula("1234567890");
             //Buscar 
             Estudiante estudianteBuscado = this.estudianteService.buscarEstudiante(estudiante.getId());
             System.out.println("Estudiante encontrado: " + estudianteBuscado.getNombre() );

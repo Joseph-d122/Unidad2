@@ -28,4 +28,21 @@ public class EstudianteService {
     public void eliminarEstudiante(Integer id){
         this.estudianteRepository.eliminar(id);
     }
+
+    public java.util.List<Estudiante> seleccionarTodos() {
+    for (Estudiante estudiante : this.estudianteRepository.seleccionarTodos()) {
+        System.out.println("ID: " + estudiante.getId() + ", Nombre: " + estudiante.getNombre() + ", Apellido: " + estudiante.getApellido() + ", Genero: " + estudiante.getGenero());
+    }
+    return this.estudianteRepository.seleccionarTodos();
+    }
+
+    public java.util.List<Estudiante> consultarPorNombre(String nombre) {
+        System.out.println("Estudiantes con el nombre: " + nombre);
+        return this.estudianteRepository.seleccionarPorNombre(nombre);
+    }
+    
+    public Estudiante consultarPorCedula(String cedula) {
+        System.out.println("Estudiante con la cedula: " + cedula);
+        return this.estudianteRepository.seleccionarPorCedula(cedula);
+    }
 }
