@@ -60,6 +60,18 @@ public class Main {
             this.estudianteService.eliminarEstudiante(estudianteBuscado.getId());
             System.out.println("Estudiante eliminado");
 
+            //seleccionar por genero
+            this.estudianteService.consultarPorGenero("M");
+            //Consultar por Apellido
+            this.estudianteService.consultarPorApellido(estudiante.getApellido());
+
+            //Consultar por Rango de Fechas
+            LocalDate fechaInicio = LocalDate.of(1999, 1, 1);
+            LocalDate fechaFin = LocalDate.of(2003, 12, 31);    
+            this.estudianteService.consultarPorRangoFecha(fechaInicio, fechaFin);
+
+            //Contar
+            this.estudianteService.contarEstudiantes();
             return 0;
         }
     }

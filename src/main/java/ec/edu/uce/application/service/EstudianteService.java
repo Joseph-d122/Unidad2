@@ -45,4 +45,29 @@ public class EstudianteService {
         System.out.println("Estudiante con la cedula: " + cedula);
         return this.estudianteRepository.seleccionarPorCedula(cedula);
     }
+
+    public java.util.List<Estudiante> consultarPorApellido(String apellido) {
+    System.out.println("Estudiantes con el apellido: " + apellido);
+    return this.estudianteRepository.seleccionarPorApellido(apellido);
+    }
+
+    public java.util.List<Estudiante> consultarPorGenero(String genero) {
+        System.out.println("Estudiantes con el genero: " + genero);
+        return this.estudianteRepository.seleccionarPorGenero(genero);
+    }
+
+    public java.util.List<Estudiante> constultarPorGeneroTyped (String genero){
+        System.out.println("Estudiantes con el generoTyped: " + genero);
+        return this.estudianteRepository.seleccionarPorGeneroTyped(genero);
+    }    
+
+    public java.util.List<Estudiante> consultarPorRangoFecha(java.time.LocalDate fechaInicio, java.time.LocalDate fechaFin) {
+        System.out.println("Estudiantes nacidos entre: " + fechaInicio + " y " + fechaFin);
+        return this.estudianteRepository.seleccionarPorRangoFecha(fechaInicio, fechaFin);
+    }
+
+    public Long contarEstudiantes() {
+        System.out.println("Total de estudiantes: " + this.estudianteRepository.seleccionarContar());
+        return this.estudianteRepository.seleccionarContar();
+    }
 }

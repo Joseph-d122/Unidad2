@@ -1,10 +1,14 @@
 package ec.edu.uce.infrastructure.repository;
 
+import java.time.LocalDate;
+import java.util.List;
+
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
+import jakarta.persistence.Query;
 import jakarta.persistence.TypedQuery;
 import jakarta.transaction.Transactional;
 
@@ -12,7 +16,9 @@ import jakarta.transaction.Transactional;
 @Transactional //esta anotacion es para que el contenedor se encargue de manejar las transacciones, es decir, que cuando se ejecute un metodo de esta clase, el contenedor se encargue de abrir una transaccion, ejecutar el metodo
 public class EstudianteRepositoryImpl implements EstudianteRepository {
 
+    //1. Query (JPQL Query)
     //Principal que gestiona e implementa url (CRUD) de la clase Estudiante
+    //1.1 TypedQuery
     @Inject
     //esta nos la provee el contenedor para que el pueda inyectar el EntityManager
     private EntityManager em;
@@ -60,5 +66,41 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
         //return miQuery.getResultList().getFirst(); //Da el primer resultado de la lista, pero si no hay resultados lanza una excepcion, por eso es mejor utilizar el getResultList y luego obtener el primer elemento de la lista
         //return miQuery.getResultList().getLast(); //Da el ultimo resultado de la lista, pero si no hay resultados lanza una excepcion, por eso es mejor utilizar el getResultList y luego obtener el primer elemento de la lista
         return miQuery.getResultList().get(0);  //si hay mas de dos registros
+    }
+
+    @Override
+    public List<Estudiante> seleccionarPorGenero(String genero) {
+        //En este caso, la clase Estudiante con la anotacion @NamedQuery es mas corta y mas facil de leer, porque no tengo que escribir la consulta JPQL cada vez que quiero consultar por genero, sino que puedo reutilizar la consulta que ya esta definida en la clase Estudiante
+        Query miQuery = this.em.createNamedQuery("Estudiante.buscarPorGenero");
+        miQuery.setParameter("genero", genero);
+        return (List<Estudiante>) miQuery.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionarPorGeneroTyped(String genero) {
+        TypedQuery<Estudiante> miQuery = this.em.createNamedQuery("Estudiante.buscarPorGenero", Estudiante.class);
+        miQuery.setParameter("genero", genero);
+        return miQuery.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionarPorApellido(String apellido) {
+        TypedQuery<Estudiante> miQuery = this.em.createNamedQuery("Estudiante.buscarPorApellido", Estudiante.class);
+        miQuery.setParameter("apellido", apellido);
+        return miQuery.getResultList();
+    }
+
+    @Override
+    public List<Estudiante> seleccionarPorRangoFecha(LocalDate fechaInicio, LocalDate fechaFin) {
+        TypedQuery<Estudiante> miQuery = this.em.createNamedQuery("Estudiante.buscarPorRangoFecha", Estudiante.class);
+        miQuery.setParameter("inicio", fechaInicio);
+        miQuery.setParameter("fin", fechaFin);
+        return miQuery.getResultList();         
+    }
+
+    @Override
+    public Long seleccionarContar() {
+        TypedQuery<Long> miQuery = this.em.createNamedQuery("Estudiante.contar", Long.class);
+        return miQuery.getSingleResult();
     }
 }
