@@ -1,4 +1,5 @@
 package ec.edu.uce;
+
 import java.time.LocalDate;
 
 import ec.edu.uce.application.service.EstudianteService;
@@ -12,7 +13,7 @@ import jakarta.transaction.Transactional;
 
 @QuarkusMain
 public class Main {
- 
+
     public static void main(String[] args) {
         Quarkus.run(App.class, args);
     }
@@ -24,14 +25,13 @@ public class Main {
 
         @Inject
         EntityManager em;
-        
+
         @Override
         @Transactional
         public int run(String... args) {
-            
+
             //em.createNativeQuery("TRUNCATE TABLE estudiante RESTART IDENTITY CASCADE").executeUpdate();
             //System.out.println("Tabla limpiada y secuencia reiniciada a 1.");
-            
             System.out.println("Conexion a base de datos exitosa");
             Estudiante estudiante = new Estudiante();
             estudiante.setNombre("Joseph");
@@ -48,8 +48,8 @@ public class Main {
             estudianteService.consultarPorCedula("1234567890");
             //Buscar 
             Estudiante estudianteBuscado = this.estudianteService.buscarEstudiante(estudiante.getId());
-            System.out.println("Estudiante encontrado: " + estudianteBuscado.getNombre() );
-            
+            System.out.println("Estudiante encontrado: " + estudianteBuscado.getNombre());
+
             //Actualizar
             estudianteBuscado.setNombre("Daniel");
             estudianteBuscado.setApellido("Lamar");
@@ -67,11 +67,14 @@ public class Main {
 
             //Consultar por Rango de Fechas
             LocalDate fechaInicio = LocalDate.of(1999, 1, 1);
-            LocalDate fechaFin = LocalDate.of(2003, 12, 31);    
+            LocalDate fechaFin = LocalDate.of(2003, 12, 31);
             this.estudianteService.consultarPorRangoFecha(fechaInicio, fechaFin);
 
             //Contar
             this.estudianteService.contarEstudiantes();
+
+            //NativeQuery
+            this.estudianteService.consultarTodosNative();
             return 0;
         }
     }

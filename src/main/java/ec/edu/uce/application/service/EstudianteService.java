@@ -70,4 +70,9 @@ public class EstudianteService {
         System.out.println("Total de estudiantes: " + this.estudianteRepository.seleccionarContar());
         return this.estudianteRepository.seleccionarContar();
     }
+
+    public java.util.List<Estudiante> consultarTodosNative() {
+        System.out.println("Consulta de todos por Native Query:");
+        return this.estudianteRepository.seleccionarTodosNative();
+    }
 }

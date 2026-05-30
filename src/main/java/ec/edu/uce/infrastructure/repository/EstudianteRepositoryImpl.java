@@ -68,6 +68,8 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
         return miQuery.getResultList().get(0);  //si hay mas de dos registros
     }
 
+    //1.2 NamedQuery
+    //En este caso, la consulta es una consulta JPQL, pero en lugar de escribir la consulta cada vez que quiero consultar por genero, utilizo la anotacion @NamedQuery en la clase Estudiante para definir la consulta una sola vez y luego reutilizarla cada vez que quiero consultar por genero
     @Override
     public List<Estudiante> seleccionarPorGenero(String genero) {
         //En este caso, la clase Estudiante con la anotacion @NamedQuery es mas corta y mas facil de leer, porque no tengo que escribir la consulta JPQL cada vez que quiero consultar por genero, sino que puedo reutilizar la consulta que ya esta definida en la clase Estudiante
@@ -103,4 +105,15 @@ public class EstudianteRepositoryImpl implements EstudianteRepository {
         TypedQuery<Long> miQuery = this.em.createNamedQuery("Estudiante.contar", Long.class);
         return miQuery.getSingleResult();
     }
+
+    //1.3 Native Query
+    //En este caso, la consulta es una consulta SQL nativa, que se utiliza para consultar tablas en lugar de entidades, por eso se utiliza el nombre de la tabla (estudiante) en lugar del nombre de la clase (Estudiante)
+    @Override
+    @SuppressWarnings("unchecked") //esta anotacion es para evitar la advertencia de que el resultado de la consulta no se puede convertir a una lista de estudiantes, porque el metodo getResultList devuelve una lista de objetos, pero como sabemos que la consulta devuelve una lista de estudiantes, podemos suprimir la advertencia
+    public List<Estudiante> seleccionarTodosNative() {
+        Query myQuery = this.em.createNativeQuery("SELECT * FROM estudiante", Estudiante.class);
+        return myQuery.getResultList();
+    }
+
+    //Deber replicar taller18 y agregar 3 NativeQuerys
 }
