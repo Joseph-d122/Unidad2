@@ -41,6 +41,7 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
     @Override
     public void reiniciarSecuencia() { this.em.createNativeQuery("ALTER SEQUENCE seq_profesor RESTART WITH 1").executeUpdate(); }
 
+    // --- JPQL / NamedQueries ---
     @Override
     public List<Profesor> seleccionarPorNombre(String nombre) {
         TypedQuery<Profesor> miQuery = this.em.createQuery("SELECT p FROM Profesor p WHERE p.nombre = :nombre1", Profesor.class);
@@ -81,5 +82,36 @@ public class ProfesorRepositoryImpl implements ProfesorRepository {
     public Long seleccionarContar() {
         TypedQuery<Long> miQuery = this.em.createNamedQuery("Profesor.contar", Long.class);
         return miQuery.getSingleResult();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> seleccionarTodosNative() {
+        Query myQuery = this.em.createNativeQuery("SELECT * FROM profesor", Profesor.class);
+        return myQuery.getResultList();
+    }
+
+    @Override
+    public Profesor seleccionarPorCedulaNative(String cedula) {
+        // En NativeQuery usamos placeholders con ?1, ?2 (o simplemente ?) en PostgreSQL/Hibernate
+        Query myQuery = this.em.createNativeQuery("SELECT * FROM profesor WHERE prof_cedula = ?1", Profesor.class);
+        myQuery.setParameter(1, cedula);
+        return (Profesor) myQuery.getSingleResult();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> seleccionarPorEspecialidadNative(String especialidad) {
+        Query myQuery = this.em.createNativeQuery("SELECT * FROM profesor WHERE prof_especialidad = ?1", Profesor.class);
+        myQuery.setParameter(1, especialidad);
+        return myQuery.getResultList();
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public List<Profesor> seleccionarPorApellidoNative(String apellido) {
+        Query myQuery = this.em.createNativeQuery("SELECT * FROM profesor WHERE prof_apellido = ?1", Profesor.class);
+        myQuery.setParameter(1, apellido);
+        return myQuery.getResultList();
     }
 }
