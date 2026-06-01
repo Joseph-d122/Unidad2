@@ -6,11 +6,18 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
 @Entity
 @Table(name = "profesor")
+@NamedQueries({
+        @NamedQuery(name = "Profesor.buscarPorEspecialidad", query = "SELECT p FROM Profesor p WHERE p.especialidad = :especialidad"),
+        @NamedQuery(name = "Profesor.buscarPorApellido", query = "SELECT p FROM Profesor p WHERE p.apellido = :apellido"),
+        @NamedQuery(name = "Profesor.contar", query = "SELECT COUNT(p) FROM Profesor p")
+})
 public class Profesor {
 
     @SequenceGenerator(name = "seq_profesor_generador", sequenceName = "seq_profesor", allocationSize = 1)
@@ -34,8 +41,8 @@ public class Profesor {
     @Column(name = "prof_especialidad")
     private String especialidad;
 
-    @Column(name = "prof_fecha_nacimiento")
-    private LocalDate fechaNacimiento;
+    @Column(name = "prof_fecha_docencia")
+    private LocalDate fechaDocencia;
 
     public Integer getId() {
         return id;
@@ -85,11 +92,11 @@ public class Profesor {
         this.especialidad = especialidad;
     }
 
-    public LocalDate getFechaNacimiento() {
-        return fechaNacimiento;
+    public LocalDate getFechaDocencia() {
+        return fechaDocencia;
     }
 
-    public void setFechaNacimiento(LocalDate fechaNacimiento) {
-        this.fechaNacimiento = fechaNacimiento;
+    public void setFechaDocencia(LocalDate fechaDocencia) {
+        this.fechaDocencia = fechaDocencia;
     }
 }

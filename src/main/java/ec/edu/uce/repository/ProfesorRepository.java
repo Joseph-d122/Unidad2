@@ -1,7 +1,7 @@
 package ec.edu.uce.repository;
 
-import ec.edu.uce.domain.model.Profesor;
 import java.util.List;
+import ec.edu.uce.domain.model.Profesor;
 
 public interface ProfesorRepository {
     public void crearProfe(Profesor profesor);
@@ -11,8 +11,11 @@ public interface ProfesorRepository {
     public List<Profesor> listar();
     public void eliminarTodos();
     public void reiniciarSecuencia();
+    
+    public List<Profesor> seleccionarPorNombre(String nombre);
     public Profesor seleccionarPorCedula(String cedula);
-    public Profesor seleccionarPorApellido(String apellido);
-    public Profesor seleccionarPrimeroPorEspecialidad(String especialidad);
-    public Profesor seleccionarUltimoPorGenero(String genero);
+    public List<Profesor> seleccionarPorEspecialidad(String especialidad);
+    public List<Profesor> seleccionarPorEspecialidadTyped(String especialidad);
+    public List<Profesor> seleccionarPorApellido(String apellido);
+    public Long seleccionarContar();
 }
