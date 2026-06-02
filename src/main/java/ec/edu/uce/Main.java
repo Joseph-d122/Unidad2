@@ -75,6 +75,18 @@ public class Main {
 
             //NativeQuery
             this.estudianteService.consultarTodosNative();
+
+            //Criteria API Query
+            this.estudianteService.consultarTodosCriteria();
+
+            //Criteria API Query por nombre
+            this.estudianteService.consultarPorNombreCriteria("Daniel");
+            
+            //Criteria API Query dinamica
+            this.estudianteService.consultarDinamico("Daniel", "Lamar");
+            this.estudianteService.consultarDinamico("Daniel", null);
+            this.estudianteService.consultarDinamico(null, "Lamar");
+            this.estudianteService.consultarDinamico(null, null); //da todos los datos porque no hay predicados debido a que no cumple ningun if
             return 0;
         }
     }
