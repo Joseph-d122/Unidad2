@@ -18,7 +18,6 @@ public class Main {
 
     public static class App implements QuarkusApplication {
 
-        // Inyectamos el Service (Arquitectura Taller 17/18)
         @Inject
         private ProfesorService profesorService;
         
@@ -28,7 +27,6 @@ public class Main {
             
             System.out.println("Conexion a base de datos exitosa\n");
 
-            // --- INSERCIÓN DE DATOS ORIGINALES (TAREA 7) ---
             Profesor p1 = new Profesor();
             p1.setCedula("1111111111");
             p1.setNombre("Zoila");
@@ -102,6 +100,22 @@ public class Main {
 
             Profesor profeCedulaNative = this.profesorService.consultarPorCedulaNative("1111111111");
             System.out.println("Encontrado por cédula (1111111111): " + profeCedulaNative.getNombre());
+
+            System.out.println("Criteria API Query");
+            this.profesorService.consultarTodosCriteria().forEach(p -> 
+                System.out.println("- " + p.getNombre() + " " + p.getApellido())
+            );
+
+            System.out.println("API Query por nombre");
+            this.profesorService.consultarPorNombreCriteria("Zoila").forEach(p -> 
+                System.out.println("- Encontrado: " + p.getNombre() + " " + p.getApellido())
+            );
+            
+            System.out.println("API Query dinamica par los casos");
+            this.profesorService.consultarDinamico("Alexander", "Salvador");
+            this.profesorService.consultarDinamico("Alexander", null);
+            this.profesorService.consultarDinamico(null, "Salvador");
+            this.profesorService.consultarDinamico(null, null);
             
             return 0;
         }

@@ -1,4 +1,4 @@
-package ec.edu.uce.repository;
+package ec.edu.uce.domain.repository;
 
 import java.util.List;
 import ec.edu.uce.domain.model.Profesor;
@@ -23,4 +23,8 @@ public interface ProfesorRepository {
     public Profesor seleccionarPorCedulaNative(String cedula);
     public List<Profesor> seleccionarPorEspecialidadNative(String especialidad);
     public List<Profesor> seleccionarPorApellidoNative(String apellido);
+
+    public List<Profesor> seleccionarTodosCriteria();
+    public List<Profesor> seleccionarPorNombreCriteria(String nombre);
+    public List<Profesor> seleccionarDinamico(String nombre, String apellido);
 }

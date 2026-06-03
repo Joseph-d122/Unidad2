@@ -1,4 +1,4 @@
-package ec.edu.uce.repository;
+package ec.edu.uce.domain.repository;
 
 import ec.edu.uce.domain.model.Estudiante;
 

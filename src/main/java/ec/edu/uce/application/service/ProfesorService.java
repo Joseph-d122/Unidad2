@@ -1,7 +1,7 @@
 package ec.edu.uce.application.service;
 
 import ec.edu.uce.domain.model.Profesor;
-import ec.edu.uce.repository.ProfesorRepository;
+import ec.edu.uce.domain.repository.ProfesorRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 
@@ -79,5 +79,20 @@ public class ProfesorService {
     public java.util.List<Profesor> consultarPorApellidoNative(String apellido) {
         System.out.println("Consulta por Apellido vía Native Query: " + apellido);
         return this.profesorRepository.seleccionarPorApellidoNative(apellido);
+    }
+
+    public java.util.List<Profesor> consultarTodosCriteria() {
+        System.out.println("Consulta a todos con Criteria API:");
+        return this.profesorRepository.seleccionarTodosCriteria();
+    }
+
+    public java.util.List<Profesor> consultarPorNombreCriteria(String nombre){
+        System.out.println("Consulta por nombre con Criteria API: " + nombre);
+        return this.profesorRepository.seleccionarPorNombreCriteria(nombre);
+    }
+
+    public java.util.List<Profesor> consultarDinamico(String nombre, String apellido){
+        System.out.println("Consulta dinamica con Criteria API: " + nombre + " " + apellido);
+        return this.profesorRepository.seleccionarDinamico(nombre, apellido);
     }
 }

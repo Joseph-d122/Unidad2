@@ -1,7 +1,7 @@
 package ec.edu.uce.infrastructure.repository;
 
 import ec.edu.uce.domain.model.Estudiante;
-import ec.edu.uce.repository.EstudianteRepository;
+import ec.edu.uce.domain.repository.EstudianteRepository;
 import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
