@@ -1,4 +1,4 @@
-package ec.edu.uce.repository;
+package ec.edu.uce.domain.repository;
 
 import java.time.LocalDate;
 import java.util.List;
