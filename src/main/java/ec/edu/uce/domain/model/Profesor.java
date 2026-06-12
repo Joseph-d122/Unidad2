@@ -1,13 +1,17 @@
 package ec.edu.uce.domain.model;
 
 import java.time.LocalDate;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
@@ -43,6 +47,18 @@ public class Profesor {
 
     @Column(name = "prof_fecha_docencia")
     private LocalDate fechaDocencia;
+
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "prof_tarjeta_id")
+    private TarjetaAcceso tarjetaAcceso;
+
+    public TarjetaAcceso getTarjetaAcceso() {
+        return tarjetaAcceso;
+    }
+
+    public void setTarjetaAcceso(TarjetaAcceso tarjetaAcceso) {
+        this.tarjetaAcceso = tarjetaAcceso;
+    }
 
     public Integer getId() {
         return id;
@@ -98,5 +114,5 @@ public class Profesor {
 
     public void setFechaDocencia(LocalDate fechaDocencia) {
         this.fechaDocencia = fechaDocencia;
-    }
+      }
 }
