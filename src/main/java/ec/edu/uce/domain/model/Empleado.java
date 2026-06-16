@@ -2,6 +2,7 @@ package ec.edu.uce.domain.model;
 
 import java.time.LocalDateTime;
  
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -17,8 +18,8 @@ import jakarta.persistence.Table;
 public class Empleado {
     @SequenceGenerator(name = "seq_empleado_generador", sequenceName = "seq_empleado", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_empleado_generador")
+    
     @Id
- 
     @Column(name = "empl_id")
     private Integer id;
     @Column(name = "empl_salario")
@@ -31,7 +32,7 @@ public class Empleado {
  
     }
  
-    @OneToOne
+    @OneToOne(cascade = CascadeType.ALL)
     @JoinColumn(name = "empl_ciudadano")
     private Ciudadano ciudadano;
  

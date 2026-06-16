@@ -24,7 +24,7 @@ public class Ciudadano {
     @Column(name = "ciud_nombre")
     private String nombre;
  
-    @Column(name = "ciud_fecha_nacimimiento")
+    @Column(name = "ciud_fecha_nacimiento")
     private LocalDateTime fechaNacimiento;
  
     public Ciudadano() {

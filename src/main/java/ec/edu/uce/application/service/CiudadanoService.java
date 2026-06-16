@@ -11,7 +11,7 @@ public class CiudadanoService {
     @Inject
     private CiudadanoRepository ciudadanoRepository;
 
-    public void registrarCiudadano(Ciudadano ciudadano) {
+    public void registrar(Ciudadano ciudadano) {
         System.out.println("Guardando ciudadano: " + ciudadano.getNombre());
         this.ciudadanoRepository.insertar(ciudadano);
     }
