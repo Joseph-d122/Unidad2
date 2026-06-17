@@ -2,6 +2,7 @@ package ec.edu.uce;
 
 import java.time.LocalDate;
 import ec.edu.uce.application.service.ProfesorService;
+import ec.edu.uce.application.service.TarjetaAccesoService;
 import ec.edu.uce.domain.model.Estudiante;
 import ec.edu.uce.domain.model.Profesor;
 import ec.edu.uce.domain.model.TarjetaAcceso;
@@ -23,15 +24,25 @@ public class Main {
         @Inject
         private ProfesorService profesorService;
         
+        @Inject
+        private TarjetaAccesoService tarjetaAccesoService; // Inyectamos tu nuevo servicio
+
         @Override
         @Transactional
         public int run(String... args) {
             
-            System.out.println("Conexion a base de datos exitosa\n");
+            System.out.println("--- Conexion a base de datos exitosa ---");
 
-            TarjetaAcceso tarjeta1 = new TarjetaAcceso();
-            tarjeta1.setCodigo("RFID-98765A");
-            tarjeta1.setEstado("ACTIVA");
+            TarjetaAcceso tarjetaIndependiente = new TarjetaAcceso();
+            tarjetaIndependiente.setCodigo("RFID-INDEP-001");
+            tarjetaIndependiente.setEstado("INACTIVA");
+            
+            this.tarjetaAccesoService.guardarTarjeta(tarjetaIndependiente);
+            System.out.println("Tarjeta de acceso: " + tarjetaIndependiente.getCodigo());
+
+            TarjetaAcceso tarjetaProfesor = new TarjetaAcceso();
+            tarjetaProfesor.setCodigo("RFID-PROF-123");
+            tarjetaProfesor.setEstado("ACTIVA");
 
             Profesor p1 = new Profesor();
             p1.setCedula("1111111111");
@@ -40,11 +51,10 @@ public class Main {
             p1.setGenero("Femenino");
             p1.setEspecialidad("Programacion");
             p1.setFechaDocencia(LocalDate.of(1979, 3, 14));
-            
-            p1.setTarjetaAcceso(tarjeta1);
+            p1.setTarjetaAcceso(tarjetaProfesor);
             this.profesorService.guardarProfesor(p1);
+            System.out.println("Profesor " + p1.getNombre() + " con tarjeta de acceso: " + p1.getTarjetaAcceso().getCodigo());
             
-            System.out.println("Profesor guardado " + p1.getNombre() + " con su tarjeta de acceso " + p1.getTarjetaAcceso().getCodigo());
             return 0;
         }
     }
