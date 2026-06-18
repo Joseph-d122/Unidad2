@@ -1,16 +1,16 @@
 package ec.edu.uce;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
-import ec.edu.uce.application.service.CiudadanoService;
-import ec.edu.uce.application.service.EmpleadoService;
-import ec.edu.uce.domain.model.Ciudadano;
-import ec.edu.uce.domain.model.Empleado;
+import ec.edu.uce.application.service.ClienteService;
+import ec.edu.uce.domain.model.Cliente;
+import ec.edu.uce.domain.model.Pedido;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
-import jakarta.persistence.EntityManager;
 import jakarta.transaction.Transactional;
 
 @QuarkusMain
@@ -23,37 +23,34 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private CiudadanoService ciudadanoService;
-
-        @Inject
-        private EmpleadoService empleadoService;
-
-        @Inject
-        EntityManager em;
+        private ClienteService clienteService;
 
         @Override
         @Transactional
         public int run(String... args) {
 
+            System.out.println("Inicio programa");
 
-            /* Ciudadano ciudadano1 = new Ciudadano();
-            ciudadano1.setNombre("Edison Cayambe");
-            ciudadano1.setFechaNacimiento(LocalDateTime.of(1990, 5, 20, 8, 30));
- */
+            Cliente c= new Cliente();
+            c.setNombre("Joseph");
+            c.setCedula("12314151234");
 
-            Ciudadano ciudadano2 = new Ciudadano();
-            ciudadano2.setNombre("Nueva Transaccion");
-            ciudadano2.setFechaNacimiento(LocalDateTime.of(1988, 4, 15, 8, 30));
-            //this.ciudadanoService.registrar(ciudadano2);
-            
+            Pedido p1=new Pedido();
+            p1.setTotal(Double.valueOf(10));
+            p1.setCliente(c);
+            p1.setFecha(LocalDate.of(2026, 10, 10));
 
-            Empleado empleado = new Empleado();
-            empleado.setCiudadano(ciudadano2);
-            empleado.setFechaIngreso(LocalDateTime.of(2018, 12, 24, 12, 15));
-            empleado.setSalario(null);
-            this.empleadoService.registrar(empleado);
+            Pedido p2=new Pedido();
+            p2.setTotal(Double.valueOf(100));
+            p2.setCliente(c);
+            p2.setFecha(LocalDate.of(2026, 1, 5));
 
-            //El main no debe ser transaccional
+            List<Pedido> pedidos=new ArrayList<>();
+            pedidos.add(p1);
+            pedidos.add(p2);
+
+            c.setPedidos(pedidos);
+            this.clienteService.crear(c);
             return 0;
         }
     }
