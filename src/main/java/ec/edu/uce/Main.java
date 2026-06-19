@@ -1,11 +1,12 @@
 package ec.edu.uce;
 
 import java.time.LocalDate;
-import ec.edu.uce.application.service.ProfesorService;
-import ec.edu.uce.application.service.TarjetaAccesoService;
+import java.util.ArrayList;
+import java.util.List;
+
+import ec.edu.uce.application.service.EstudianteService;
 import ec.edu.uce.domain.model.Estudiante;
-import ec.edu.uce.domain.model.Profesor;
-import ec.edu.uce.domain.model.TarjetaAcceso;
+import ec.edu.uce.domain.model.Pago;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -22,38 +23,42 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private ProfesorService profesorService;
-        
-        @Inject
-        private TarjetaAccesoService tarjetaAccesoService; // Inyectamos tu nuevo servicio
+        private EstudianteService estudianteService;
 
         @Override
         @Transactional
         public int run(String... args) {
             
-            System.out.println("--- Conexion a base de datos exitosa ---");
+            System.out.println("--- Inicio de prueba: Relación 1:N Estudiante-Pago ---");
 
-            TarjetaAcceso tarjetaIndependiente = new TarjetaAcceso();
-            tarjetaIndependiente.setCodigo("RFID-INDEP-001");
-            tarjetaIndependiente.setEstado("INACTIVA");
+            Estudiante e1 = new Estudiante();
+            e1.setNombre("Joseph");
+            e1.setApellido("Condor");
+            e1.setGenero("Masculino");
+            e1.setFechaNacimiento(LocalDate.of(2000, 12, 12));
+
+            Pago pago1 = new Pago();
+            pago1.setMonto(15.50);
+            pago1.setConcepto("Especie Valorada - Certificado Notas");
+            pago1.setFecha(LocalDate.now());
+            pago1.setEstudiante(e1); 
+
+            Pago pago2 = new Pago();
+            pago2.setMonto(3.00);
+            pago2.setConcepto("Multa de Biblioteca");
+            pago2.setFecha(LocalDate.now());
+            pago2.setEstudiante(e1);
+
+            // Construimos la lista y se la asignamos al estudiante como hicimos en clases
+            List<Pago> listaPagos = new ArrayList<>();
+            listaPagos.add(pago1);
+            listaPagos.add(pago2);
             
-            this.tarjetaAccesoService.guardarTarjeta(tarjetaIndependiente);
-            System.out.println("Tarjeta de acceso: " + tarjetaIndependiente.getCodigo());
-
-            TarjetaAcceso tarjetaProfesor = new TarjetaAcceso();
-            tarjetaProfesor.setCodigo("RFID-PROF-123");
-            tarjetaProfesor.setEstado("ACTIVA");
-
-            Profesor p1 = new Profesor();
-            p1.setCedula("1111111111");
-            p1.setNombre("Zoila");
-            p1.setApellido("Ruiz");
-            p1.setGenero("Femenino");
-            p1.setEspecialidad("Programacion");
-            p1.setFechaDocencia(LocalDate.of(1979, 3, 14));
-            p1.setTarjetaAcceso(tarjetaProfesor);
-            this.profesorService.guardarProfesor(p1);
-            System.out.println("Profesor " + p1.getNombre() + " con tarjeta de acceso: " + p1.getTarjetaAcceso().getCodigo());
+            e1.setPagos(listaPagos); //setiamos la lista de pagos al estudiante
+            this.estudianteService.guardarEstudiante(e1);
+            
+            System.out.println("Estudiante: "+ e1.getApellido()+ " "+ e1.getNombre());
+            System.out.println("Total a pagar: "+ e1.getPagos().size());
             
             return 0;
         }

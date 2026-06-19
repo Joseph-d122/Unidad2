@@ -1,12 +1,15 @@
 package ec.edu.uce.domain.model;
 
 import java.time.LocalDate;
+import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
@@ -28,6 +31,8 @@ public class Estudiante {
     private String genero;
     @Column(name = "estu_fecha_nacimiento")
     private LocalDate fechaNacimiento;
+    @OneToMany(mappedBy = "estudiante", cascade = CascadeType.ALL)
+    private List<Pago> pagos;
 
     public Integer getId() {
         return id;
@@ -69,6 +74,12 @@ public class Estudiante {
         this.genero = genero;
     }
 
+    public List<Pago> getPagos() {
+        return pagos;
+    }
 
+    public void setPagos(List<Pago> pagos) {
+        this.pagos = pagos;
+    }
     
 }
