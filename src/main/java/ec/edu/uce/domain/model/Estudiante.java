@@ -3,13 +3,16 @@ package ec.edu.uce.domain.model;
 import java.time.LocalDate;
 import java.util.List;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 
@@ -17,22 +20,36 @@ import jakarta.persistence.Table;
 @Table(name = "estudiante")
 public class Estudiante {
 
-    
-    @SequenceGenerator(name = "seq_estudiante_generador", sequenceName="seq_estudiante", allocationSize=1)
+    @SequenceGenerator(name = "seq_estudiante_generador", sequenceName = "seq_estudiante", allocationSize = 1)
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "seq_estudiante_generador")
     @Column(name = "estu_id")
     @Id
     private Integer id;
+
     @Column(name = "estu_nombre")
     private String nombre;
+
     @Column(name = "estu_apellido")
     private String apellido;
+
     @Column(name = "estu_genero")
     private String genero;
+
     @Column(name = "estu_fecha_nacimiento")
     private LocalDate fechaNacimiento;
+
     @OneToMany(mappedBy = "estudiante", cascade = CascadeType.ALL)
     private List<Pago> pagos;
+
+    @ManyToMany
+    @JoinTable(
+    name = "estudiante_asignatura", 
+    joinColumns = @JoinColumn(name = "esas_id_estudiante"), // Tu ID
+    inverseJoinColumns = @JoinColumn(name = "esas_id_asignatura"))
+    private List<Asignatura> asignaturas;
+
+    public Estudiante() {
+    }
 
     public Integer getId() {
         return id;
@@ -81,5 +98,12 @@ public class Estudiante {
     public void setPagos(List<Pago> pagos) {
         this.pagos = pagos;
     }
-    
+
+    public List<Asignatura> getAsignaturas() {
+        return asignaturas;
+    }
+
+    public void setAsignaturas(List<Asignatura> asignaturas) {
+        this.asignaturas = asignaturas;
+    }
 }
