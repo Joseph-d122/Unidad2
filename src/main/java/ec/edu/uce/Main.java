@@ -1,17 +1,15 @@
 package ec.edu.uce;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 
-import ec.edu.uce.application.service.ClienteService;
-import ec.edu.uce.domain.model.Cliente;
-import ec.edu.uce.domain.model.Pedido;
+import ec.edu.uce.application.service.AlumnoService;
+import ec.edu.uce.application.service.MateriaService;
+import ec.edu.uce.domain.model.Alumno;
+import ec.edu.uce.domain.model.Materia;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
 import jakarta.inject.Inject;
-import jakarta.transaction.Transactional;
 
 @QuarkusMain
 public class Main {
@@ -23,34 +21,57 @@ public class Main {
     public static class App implements QuarkusApplication {
 
         @Inject
-        private ClienteService clienteService;
+        private AlumnoService alumnoService;
+        @Inject
+        private MateriaService materiaService;
 
         @Override
-        @Transactional
         public int run(String... args) {
 
-            System.out.println("Inicio programa");
+            System.out.println("----Iniciando----");
 
-            Cliente c= new Cliente();
-            c.setNombre("Joseph");
-            c.setCedula("12314151234");
+            /* Alumno a1 = new Alumno();
+            a1.setNombre("Joseph Condor");
 
-            Pedido p1=new Pedido();
-            p1.setTotal(Double.valueOf(10));
-            p1.setCliente(c);
-            p1.setFecha(LocalDate.of(2026, 10, 10));
+            Materia m1 = new Materia();
+            m1.setNombre("P. Avanzada");
+            m1.setNumeroCreditos(4);
 
-            Pedido p2=new Pedido();
-            p2.setTotal(Double.valueOf(100));
-            p2.setCliente(c);
-            p2.setFecha(LocalDate.of(2026, 1, 5));
+            Materia m2 = new Materia();
+            m2.setNombre("P. Web");
+            m2.setNumeroCreditos(6);
 
-            List<Pedido> pedidos=new ArrayList<>();
-            pedidos.add(p1);
-            pedidos.add(p2);
+            List<Materia> listaMaterias = List.of(m1, m2);
+            a1.setMaterias(listaMaterias);
+            this.alumnoService.registrar(a1); */
+            //Este debemos setear ambos datos no como en la relacion anterior
+            /* Materia m3 = new Materia();
+            m3.setNombre("P. Distribuida");
+            m3.setNumeroCreditos(8);
 
-            c.setPedidos(pedidos);
-            this.clienteService.crear(c);
+            Alumno a2 = new Alumno();
+            a2.setNombre("David");
+            a2.setMaterias(List.of(m3));
+
+            Alumno a3 = new Alumno();
+            a3.setNombre("Carlos");
+            a2.setMaterias(List.of(m3));
+
+            m3.setAlumnos(List.of(a2, a3));
+            this.materiaService.registrar(m3); */
+            
+        /* Materia materiaEncontrada = this.materiaService.buscar(4);
+            List<Alumno> alumnosInscritos = materiaEncontrada.getAlumnos();
+            for (Alumno alumno : alumnosInscritos) {
+                System.out.println("- " + alumno.getNombre());
+            } */
+            Alumno alumnoEncontrado = this.alumnoService.buscar(1);
+            System.out.println("Alumno: " + alumnoEncontrado.getNombre());
+            List<Materia> materiasTomadas = alumnoEncontrado.getMaterias();
+            for (Materia materia : materiasTomadas) {
+                System.out.println("- " + materia.getNombre());
+            }
+
             return 0;
         }
     }

@@ -2,8 +2,10 @@ package ec.edu.uce.domain.model;
 
 import java.util.List;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -26,8 +28,10 @@ public class Alumno {
     @Column(name = "alum_nombre")
     private String nombre;
 
-    @ManyToMany
-    @JoinTable (name = "alumno_materia", joinColumns = @JoinColumn(name = "alma_id_alumno"), inverseJoinColumns = @JoinColumn(name = "alma_id_materia"))//a DIFERENCIA  de OneToOne que era JoinColum
+    @ManyToMany (cascade = CascadeType.ALL, fetch=FetchType.EAGER)
+    @JoinTable (name = "alumno_materia", 
+    joinColumns = @JoinColumn(name = "alma_id_alumno"), 
+    inverseJoinColumns = @JoinColumn(name = "alma_id_materia"))//a DIFERENCIA  de OneToOne que era JoinColum
     //alma por al de alumno y ma de materia por convencion solo tenemos 4
     private List<Materia> materias;
 
@@ -53,6 +57,14 @@ public class Alumno {
 
     public void setMaterias(List<Materia> materias) {
         this.materias = materias;
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Materias: ");
+        sb.append("-").append(materias);
+        return sb.toString();
     }
 
 
