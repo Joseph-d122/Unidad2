@@ -1,12 +1,10 @@
 package ec.edu.uce;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
-
+import ec.edu.uce.application.service.AsignaturaService;
 import ec.edu.uce.application.service.EstudianteService;
+import ec.edu.uce.domain.model.Asignatura;
 import ec.edu.uce.domain.model.Estudiante;
-import ec.edu.uce.domain.model.Pago;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -15,7 +13,7 @@ import jakarta.transaction.Transactional;
 
 @QuarkusMain
 public class Main {
- 
+
     public static void main(String[] args) {
         Quarkus.run(App.class, args);
     }
@@ -25,41 +23,59 @@ public class Main {
         @Inject
         private EstudianteService estudianteService;
 
+        @Inject
+        private AsignaturaService asignaturaService;
+
         @Override
         @Transactional
         public int run(String... args) {
-            
-            System.out.println("--- Inicio de prueba: Relación 1:N Estudiante-Pago ---");
+
+            System.out.println("--- Inicio de prueba: Relación N:M Estudiante-Asignatura ---");
 
             Estudiante e1 = new Estudiante();
             e1.setNombre("Joseph");
             e1.setApellido("Condor");
-            e1.setGenero("Masculino");
-            e1.setFechaNacimiento(LocalDate.of(2000, 12, 12));
 
-            Pago pago1 = new Pago();
-            pago1.setMonto(15.50);
-            pago1.setConcepto("Especie Valorada - Certificado Notas");
-            pago1.setFecha(LocalDate.now());
-            pago1.setEstudiante(e1); 
+            Asignatura asig1 = new Asignatura();
+            asig1.setNombre("P. Avanzada");
 
-            Pago pago2 = new Pago();
-            pago2.setMonto(3.00);
-            pago2.setConcepto("Multa de Biblioteca");
-            pago2.setFecha(LocalDate.now());
-            pago2.setEstudiante(e1);
+            Asignatura asig2 = new Asignatura();
+            asig2.setNombre("Metodologia");
 
-            // Construimos la lista y se la asignamos al estudiante como hicimos en clases
-            List<Pago> listaPagos = new ArrayList<>();
-            listaPagos.add(pago1);
-            listaPagos.add(pago2);
-            
-            e1.setPagos(listaPagos); //setiamos la lista de pagos al estudiante
+            Asignatura asig3 = new Asignatura();
+            asig3.setNombre("Optimizacion");
+
+            List<Asignatura> listaAsignaturas = List.of(asig1, asig2, asig3);
+            e1.setAsignaturas(listaAsignaturas);
             this.estudianteService.guardarEstudiante(e1);
+
+            Asignatura asig4 = new Asignatura();
+            asig4.setNombre("Inteligencia Artificial");
+
+            Estudiante e2 = new Estudiante();
+            e2.setNombre("David");
+            e2.setAsignaturas(List.of(asig4));
+
+            asig4.setEstudiantes(List.of(e1, e2));
+            this.asignaturaService.guardarAsignatura(asig4);
+
+            Asignatura asignaturaEncontrada = this.asignaturaService.buscarAsignatura(2);
+            System.out.println("Asignatura: " + asignaturaEncontrada.getNombre());
+            List<Estudiante> estudiantesInscritos = asignaturaEncontrada.getEstudiantes();
             
-            System.out.println("Estudiante: "+ e1.getApellido()+ " "+ e1.getNombre());
-            System.out.println("Total a pagar: "+ e1.getPagos().size());
+            for (Estudiante estudiante : estudiantesInscritos) {
+                System.out.println("- " + estudiante.getNombre());
+            }
             
+
+            Estudiante estudianteEncontrado = this.estudianteService.buscarEstudiante(1);
+            System.out.println("Estudiante: " + estudianteEncontrado.getNombre());
+            List<Asignatura> materiasTomadas = estudianteEncontrado.getAsignaturas();
+            
+            for (Asignatura asignatura : materiasTomadas) {
+                System.out.println("- " + asignatura.getNombre());
+            }
+
             return 0;
         }
     }

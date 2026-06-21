@@ -1,10 +1,12 @@
 package ec.edu.uce.domain.model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -39,14 +41,14 @@ public class Estudiante {
     private LocalDate fechaNacimiento;
 
     @OneToMany(mappedBy = "estudiante", cascade = CascadeType.ALL)
-    private List<Pago> pagos;
+    private List<Pago> pagos = new ArrayList<>();
 
-    @ManyToMany
+    @ManyToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     @JoinTable(
     name = "estudiante_asignatura", 
-    joinColumns = @JoinColumn(name = "esas_id_estudiante"), // Tu ID
+    joinColumns = @JoinColumn(name = "esas_id_estudiante"), 
     inverseJoinColumns = @JoinColumn(name = "esas_id_asignatura"))
-    private List<Asignatura> asignaturas;
+    private List<Asignatura> asignaturas = new ArrayList<>();
 
     public Estudiante() {
     }

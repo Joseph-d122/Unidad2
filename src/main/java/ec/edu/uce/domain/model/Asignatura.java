@@ -1,5 +1,6 @@
 package ec.edu.uce.domain.model;
 
+import java.util.ArrayList;
 import java.util.List;
 import jakarta.persistence.*;
 
@@ -16,8 +17,8 @@ public class Asignatura {
     @Column(name = "asig_nombre")
     private String nombre;
 
-    @ManyToMany(mappedBy = "asignaturas")
-    private List<Estudiante> estudiantes;
+    @ManyToMany(mappedBy = "asignaturas", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private List<Estudiante> estudiantes = new ArrayList<>();
 
     public Integer getId() {
         return id;
