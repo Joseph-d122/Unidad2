@@ -8,5 +8,7 @@ public interface CuentaBancariaRepository {
 
     CuentaBancaria buscarPorId(Integer id);
 
+    CuentaBancaria buscarPorNumero(String numeroCuenta);
+
     void actualizar(CuentaBancaria cuenta);
 }

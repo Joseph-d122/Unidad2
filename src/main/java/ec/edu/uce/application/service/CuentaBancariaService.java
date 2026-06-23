@@ -20,6 +20,10 @@ public class CuentaBancariaService {
         return this.cuentaRepository.buscarPorId(id);
     }
 
+    public CuentaBancaria buscarPorNumeroCuenta(String numeroCuenta) {
+        return this.cuentaRepository.buscarPorNumero(numeroCuenta);
+    }
+
     public void actualizarCuenta(CuentaBancaria cuenta) {
         this.cuentaRepository.actualizar(cuenta);
     }

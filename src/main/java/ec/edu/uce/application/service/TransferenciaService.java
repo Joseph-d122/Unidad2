@@ -21,10 +21,11 @@ public class TransferenciaService {
     private TransferenciaRepository transferenciaRepository;
 
     
-    public void realizarTransferencia(Integer idOrigen, Integer idDestino, Double monto) {
-       
-        CuentaBancaria cuentaOrigen = this.cuentaRepository.buscarPorId(idOrigen);
-        CuentaBancaria cuentaDestino = this.cuentaRepository.buscarPorId(idDestino);
+    public void realizarTransferencia(String numeroCuentaOrigen, String numeroCuentaDestino, Double monto) {
+        
+        
+        CuentaBancaria cuentaOrigen = this.cuentaRepository.buscarPorNumero(numeroCuentaOrigen);
+        CuentaBancaria cuentaDestino = this.cuentaRepository.buscarPorNumero(numeroCuentaDestino);
 
         if (cuentaOrigen.getSaldo() < monto) {
             throw new RuntimeException("Saldo insuficiente en la cuenta de origen.");
@@ -33,7 +34,7 @@ public class TransferenciaService {
         cuentaOrigen.setSaldo(cuentaOrigen.getSaldo() - monto);
         cuentaDestino.setSaldo(cuentaDestino.getSaldo() + monto);
 
-        this.cuentaRepository.actualizar(cuentaOrigen);
+        this.cuentaRepository.actualizar(cuentaOrigen); 
         this.cuentaRepository.actualizar(cuentaDestino);
 
         Transferencia transferencia = new Transferencia();
@@ -41,9 +42,9 @@ public class TransferenciaService {
         transferencia.setFecha(LocalDateTime.now());
         transferencia.setCuentaOrigen(cuentaOrigen);
         transferencia.setCuentaDestino(cuentaDestino);
-
+        
         this.transferenciaRepository.insertar(transferencia);
-
-        System.out.println("Transferencia realizada con exito");
+        
+        System.out.println("Transferencia completada con éxito.");
     }
 }

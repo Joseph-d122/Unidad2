@@ -37,10 +37,10 @@ public class Main {
             cuenta2.setSaldo(100.0);
             this.cuentaService.crearCuenta(cuenta2);
 
-            this.transferenciaService.realizarTransferencia(cuenta1.getId(), cuenta2.getId(), 150.0); //origen,destino,monto
+            this.transferenciaService.realizarTransferencia(cuenta1.getNumeroCuenta(), cuenta2.getNumeroCuenta(),  150.0); 
 
-            System.out.println("Saldo Cuenta 1: " + cuenta1.getSaldo());
-            System.out.println("Saldo Cuenta 2: " + cuenta2.getSaldo());
+            System.out.println("Saldo Cuenta 1: " + cuenta1.getSaldo()); 
+            System.out.println("Saldo Cuenta 2: " + cuenta2.getSaldo()); 
 
             return 0;
         }
