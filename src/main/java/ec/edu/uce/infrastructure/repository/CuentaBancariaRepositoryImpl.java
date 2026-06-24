@@ -8,8 +8,10 @@ import jakarta.enterprise.context.ApplicationScoped;
 import jakarta.inject.Inject;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.TypedQuery;
+import jakarta.transaction.Transactional;
 
 @ApplicationScoped
+@Transactional
 public class CuentaBancariaRepositoryImpl implements CuentaBancariaRepository {
 
     @Inject
@@ -29,7 +31,6 @@ public class CuentaBancariaRepositoryImpl implements CuentaBancariaRepository {
     public CuentaBancaria buscarPorNumero(String numeroCuenta){
         TypedQuery<CuentaBancaria> myQuery = this.em.createQuery( "SELECT c FROM CuentaBancaria c WHERE c.numeroCuenta = :numero", CuentaBancaria.class);
         myQuery.setParameter("numero", numeroCuenta);
-    
         List<CuentaBancaria> resultados = myQuery.getResultList();
         if (resultados.isEmpty()) {
             return null; 
